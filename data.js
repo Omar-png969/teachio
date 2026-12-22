@@ -2,7 +2,7 @@
    Wer was lesen darf, regelt die Datenbank (Row Level Security) über "readers"/"public_read". */
 (function(){
   const cfg = window.KLECKS_CONFIG;
-  const sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, storageKey: 'klecks-auth', lock: async (name, timeout, fn) => await fn() } });
+  const sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, storageKey: 'teachio-auth', lock: async (name, timeout, fn) => await fn() } });
 
   // Wer darf ein Dokument lesen? (Lehrkraft darf immer alles)
   function access(col, id, d){

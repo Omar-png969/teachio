@@ -85,8 +85,8 @@ A.nbFromFile = async el => { const x = dItem(el.dataset.id) || legacyFiles().fin
 
 /* ---------- Editor ---------- */
 const NB = { doc:null, tool:'pen', pen:{type:'fountain', c:'#1C2024', w:3}, pencil:{c:'#1C2024', w:2}, hl:{c:'#FFE14D', w:18}, er:{mode:'stroke', w:16}, shape:{k:'rect', c:'#1C2024', w:3}, text:{c:'#1C2024', fs:20}, zoom:1, undo:[], redo:[], sel:null, cur:0, pop:null, finger:true };
-try{ const p = JSON.parse(localStorage.getItem('kl-nbtools')||'null'); if(p) Object.assign(NB, {pen:p.pen||NB.pen, pencil:p.pencil||NB.pencil, hl:p.hl||NB.hl, er:p.er||NB.er, shape:p.shape||NB.shape, text:p.text||NB.text, finger:p.finger!==false}); }catch(e){}
-const nbKeep = () => { try{ localStorage.setItem('kl-nbtools', JSON.stringify({pen:NB.pen, pencil:NB.pencil, hl:NB.hl, er:NB.er, shape:NB.shape, text:NB.text, finger:NB.finger})); }catch(e){} };
+try{ const p = JSON.parse(localStorage.getItem('tio-nbtools')||'null'); if(p) Object.assign(NB, {pen:p.pen||NB.pen, pencil:p.pencil||NB.pencil, hl:p.hl||NB.hl, er:p.er||NB.er, shape:p.shape||NB.shape, text:p.text||NB.text, finger:p.finger!==false}); }catch(e){}
+const nbKeep = () => { try{ localStorage.setItem('tio-nbtools', JSON.stringify({pen:NB.pen, pencil:NB.pencil, hl:NB.hl, er:NB.er, shape:NB.shape, text:NB.text, finger:NB.finger})); }catch(e){} };
 const nbCanEdit = () => NB.doc && (isMine(NB.doc) || isTeacher());
 A.nbOpen = el => nbOpenId(el.dataset.id);
 function nbOpenId(id){ const x = dItem(id); if(!x) return; NB.doc = JSON.parse(JSON.stringify(x)); NB.doc.pages ||= []; if(!NB.doc.pages.length) NB.doc.pages.push({id:uid(), tpl:'liniert', paper:'#FFFFFF', w:794, h:1123, items:[]});
