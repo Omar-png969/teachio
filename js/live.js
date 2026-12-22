@@ -12,6 +12,7 @@ export const live = {
   async put(t, row, old){ if(old){ const ch = Object.fromEntries(Object.entries(row).filter(([k,v]) => k!=='id' && JSON.stringify(v)!==JSON.stringify(old[k]))); if(!Object.keys(ch).length) return; const d = ok(await client().from(t).update(ch).eq('id', row.id).select('id')); if(!d.length) throw new Error('permission'); } else ok(await client().from(t).insert(row)); },
   async drop(t, id){ const d = ok(await client().from(t).delete().eq('id', id).select('id')); if(!d.length) throw new Error('permission'); },
   async savePrefs(p){ ok(await client().from('user_prefs').upsert({ id:S.me.id, data:p })); },
+  async saveAvatar(a){ ok(await client().rpc('set_avatar', { a })); },
   async reload(t){ S.db[t] = await page(t); }, async audit(){ return ok(await client().from('audit').select('*').order('id',{ascending:false}).limit(200)); },
   async accounts(body){ const { data, error } = await client().functions.invoke('konten', { body }); if(error){ let m = 'Aktion fehlgeschlagen.'; try { m = (await error.context.json()).error || m; } catch(e){} throw new Error(m); } return data; },
   async password(pw){ ok(await client().auth.updateUser({ password:pw })); },
